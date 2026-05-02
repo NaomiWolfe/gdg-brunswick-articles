@@ -1,0 +1,1101 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>GDG Brunswick Article Library</title>
+    <meta
+      name="description"
+      content="Search GDG Brunswick articles on AI, coastal sustainability, climate resilience, civic technology, and community education."
+    />
+    <meta property="og:title" content="GDG Brunswick Article Library" />
+    <meta
+      property="og:description"
+      content="A searchable public index of GDG Brunswick articles and resources."
+    />
+    <meta property="og:type" content="website" />
+    <link rel="preconnect" href="https://api.fontshare.com" />
+    <link
+      href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700&f[]=zodiak@500,600&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      :root,
+      [data-theme='light'] {
+        --text-xs: clamp(0.75rem, 0.7rem + 0.25vw, 0.875rem);
+        --text-sm: clamp(0.875rem, 0.8rem + 0.35vw, 1rem);
+        --text-base: clamp(1rem, 0.95rem + 0.25vw, 1.125rem);
+        --text-lg: clamp(1.125rem, 1rem + 0.75vw, 1.5rem);
+        --text-xl: clamp(1.5rem, 1.2rem + 1.25vw, 2.25rem);
+        --space-1: 0.25rem;
+        --space-2: 0.5rem;
+        --space-3: 0.75rem;
+        --space-4: 1rem;
+        --space-5: 1.25rem;
+        --space-6: 1.5rem;
+        --space-8: 2rem;
+        --space-10: 2.5rem;
+        --space-12: 3rem;
+        --color-bg: #f6f4ec;
+        --color-surface: #fffdf7;
+        --color-surface-2: #f0f6f3;
+        --color-surface-offset: #e8efe9;
+        --color-border: #d2ded6;
+        --color-divider: #dfe7df;
+        --color-text: #1f2a24;
+        --color-text-muted: #607065;
+        --color-text-faint: #87968c;
+        --color-primary: #0b6f71;
+        --color-primary-hover: #084f53;
+        --color-primary-highlight: #d7ebe7;
+        --color-warning: #9a5a1f;
+        --color-blue: #275f7e;
+        --color-success: #3e7650;
+        --shadow-sm: 0 1px 2px oklch(0.26 0.03 160 / 0.08);
+        --shadow-md: 0 8px 24px oklch(0.26 0.03 160 / 0.1);
+        --radius-sm: 0.375rem;
+        --radius-md: 0.625rem;
+        --radius-lg: 1rem;
+        --radius-xl: 1.4rem;
+        --transition-interactive: 180ms cubic-bezier(0.16, 1, 0.3, 1);
+        --font-display: 'Zodiak', Georgia, serif;
+        --font-body: 'Satoshi', Arial, sans-serif;
+      }
+
+      [data-theme='dark'] {
+        --color-bg: #111815;
+        --color-surface: #19211e;
+        --color-surface-2: #1f2a26;
+        --color-surface-offset: #24312c;
+        --color-border: #37443f;
+        --color-divider: #2d3834;
+        --color-text: #ecf0ea;
+        --color-text-muted: #a8b5ac;
+        --color-text-faint: #78887f;
+        --color-primary: #6db9bd;
+        --color-primary-hover: #94ced0;
+        --color-primary-highlight: #203b3b;
+        --color-warning: #e0a35f;
+        --color-blue: #87b8d0;
+        --color-success: #8ec49c;
+        --shadow-sm: 0 1px 2px oklch(0 0 0 / 0.24);
+        --shadow-md: 0 10px 28px oklch(0 0 0 / 0.36);
+      }
+
+      html {
+        -moz-text-size-adjust: none;
+        -webkit-text-size-adjust: none;
+        text-size-adjust: none;
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+        scroll-behavior: smooth;
+      }
+
+      body {
+        min-height: 100dvh;
+        background:
+          radial-gradient(circle at 12% -10%, color-mix(in oklab, var(--color-primary) 20%, transparent), transparent 28rem),
+          linear-gradient(180deg, var(--color-bg), color-mix(in oklab, var(--color-bg) 88%, var(--color-surface-2)));
+        color: var(--color-text);
+        font-family: var(--font-body);
+        font-size: var(--text-base);
+        line-height: 1.55;
+      }
+
+      a,
+      button,
+      input,
+      select {
+        transition:
+          color var(--transition-interactive),
+          background var(--transition-interactive),
+          border-color var(--transition-interactive),
+          box-shadow var(--transition-interactive),
+          transform var(--transition-interactive);
+      }
+
+      button,
+      input,
+      select {
+        font: inherit;
+      }
+
+      button {
+        border: 0;
+        cursor: pointer;
+      }
+
+      :focus-visible {
+        outline: 2px solid var(--color-primary);
+        outline-offset: 3px;
+        border-radius: var(--radius-sm);
+      }
+
+      .skip-link {
+        position: absolute;
+        left: var(--space-4);
+        top: var(--space-4);
+        transform: translateY(-160%);
+        z-index: 20;
+        background: var(--color-surface);
+        color: var(--color-text);
+        padding: var(--space-2) var(--space-3);
+        border: 1px solid var(--color-border);
+        border-radius: var(--radius-md);
+      }
+
+      .skip-link:focus {
+        transform: translateY(0);
+      }
+
+      .shell {
+        width: min(1180px, calc(100% - var(--space-6)));
+        margin-inline: auto;
+        padding-block: var(--space-6) var(--space-8);
+      }
+
+      .site-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: var(--space-4);
+        margin-bottom: var(--space-6);
+      }
+
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: var(--space-3);
+        min-width: 0;
+      }
+
+      .brand-mark {
+        width: 44px;
+        height: 44px;
+        flex: 0 0 auto;
+        color: var(--color-primary);
+      }
+
+      .brand-title {
+        font-weight: 700;
+        letter-spacing: -0.02em;
+      }
+
+      .brand-subtitle {
+        color: var(--color-text-muted);
+        font-size: var(--text-sm);
+      }
+
+      .theme-toggle {
+        min-width: 44px;
+        min-height: 44px;
+        display: grid;
+        place-items: center;
+        border-radius: var(--radius-md);
+        background: var(--color-surface);
+        color: var(--color-text);
+        border: 1px solid var(--color-border);
+        box-shadow: var(--shadow-sm);
+      }
+
+      .theme-toggle:hover {
+        transform: translateY(-1px);
+        border-color: var(--color-primary);
+      }
+
+      .hero {
+        display: grid;
+        grid-template-columns: minmax(0, 1.2fr) minmax(18rem, 0.8fr);
+        gap: var(--space-6);
+        align-items: stretch;
+        margin-bottom: var(--space-6);
+      }
+
+      .hero-panel,
+      .stats-panel,
+      .controls,
+      .results-panel {
+        background: color-mix(in oklab, var(--color-surface) 94%, transparent);
+        border: 1px solid color-mix(in oklab, var(--color-border) 84%, transparent);
+        border-radius: var(--radius-xl);
+        box-shadow: var(--shadow-md);
+      }
+
+      .hero-panel {
+        padding: clamp(var(--space-6), 4vw, var(--space-10));
+      }
+
+      .eyebrow {
+        color: var(--color-primary);
+        font-size: var(--text-xs);
+        font-weight: 700;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        margin-bottom: var(--space-3);
+      }
+
+      h1 {
+        font-family: var(--font-display);
+        font-size: var(--text-xl);
+        line-height: 1.05;
+        letter-spacing: -0.03em;
+        max-width: 14ch;
+        margin-bottom: var(--space-4);
+      }
+
+      .hero-copy {
+        color: var(--color-text-muted);
+        max-width: 62ch;
+      }
+
+      .stats-panel {
+        padding: var(--space-5);
+        display: grid;
+        align-content: center;
+        gap: var(--space-3);
+      }
+
+      .stat-row {
+        display: grid;
+        grid-template-columns: 4rem 1fr;
+        gap: var(--space-3);
+        align-items: baseline;
+        padding: var(--space-3) 0;
+        border-bottom: 1px solid var(--color-divider);
+      }
+
+      .stat-row:last-child {
+        border-bottom: 0;
+      }
+
+      .stat-value {
+        color: var(--color-primary);
+        font-size: var(--text-lg);
+        font-weight: 700;
+        font-variant-numeric: tabular-nums;
+      }
+
+      .stat-label {
+        color: var(--color-text-muted);
+        font-size: var(--text-sm);
+      }
+
+      .controls {
+        padding: var(--space-4);
+        margin-bottom: var(--space-5);
+      }
+
+      .search-grid {
+        display: grid;
+        grid-template-columns: minmax(14rem, 1.2fr) minmax(12rem, 0.7fr) minmax(10rem, 0.5fr) auto;
+        gap: var(--space-3);
+        align-items: end;
+      }
+
+      label {
+        display: grid;
+        gap: var(--space-2);
+        color: var(--color-text-muted);
+        font-size: var(--text-xs);
+        font-weight: 700;
+        letter-spacing: 0.04em;
+        text-transform: uppercase;
+      }
+
+      input,
+      select {
+        min-height: 46px;
+        width: 100%;
+        border: 1px solid var(--color-border);
+        border-radius: var(--radius-md);
+        background: var(--color-surface);
+        color: var(--color-text);
+        padding: var(--space-2) var(--space-3);
+        font-size: var(--text-sm);
+      }
+
+      input::placeholder {
+        color: var(--color-text-faint);
+      }
+
+      input:focus,
+      select:focus {
+        border-color: var(--color-primary);
+        box-shadow: 0 0 0 4px color-mix(in oklab, var(--color-primary) 16%, transparent);
+      }
+
+      .clear-button {
+        min-height: 46px;
+        padding-inline: var(--space-4);
+        border-radius: var(--radius-md);
+        background: var(--color-text);
+        color: var(--color-bg);
+        font-size: var(--text-sm);
+        font-weight: 700;
+        white-space: nowrap;
+      }
+
+      .clear-button:hover {
+        transform: translateY(-1px);
+        background: var(--color-primary-hover);
+      }
+
+      .active-filters {
+        display: flex;
+        flex-wrap: wrap;
+        gap: var(--space-2);
+        margin-top: var(--space-4);
+      }
+
+      .chip {
+        display: inline-flex;
+        align-items: center;
+        gap: var(--space-2);
+        min-height: 34px;
+        padding: var(--space-1) var(--space-3);
+        border-radius: 999px;
+        background: var(--color-primary-highlight);
+        color: var(--color-primary-hover);
+        font-size: var(--text-xs);
+        font-weight: 700;
+      }
+
+      [data-theme='dark'] .chip {
+        color: var(--color-primary);
+      }
+
+      .results-panel {
+        overflow: hidden;
+      }
+
+      .results-meta {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: var(--space-4);
+        padding: var(--space-4) var(--space-5);
+        border-bottom: 1px solid var(--color-divider);
+      }
+
+      .results-count {
+        font-weight: 700;
+        font-variant-numeric: tabular-nums;
+      }
+
+      .hint {
+        color: var(--color-text-muted);
+        font-size: var(--text-sm);
+      }
+
+      .article-list {
+        display: grid;
+      }
+
+      .article-card {
+        display: grid;
+        grid-template-columns: 9rem minmax(0, 1fr) minmax(10rem, 0.28fr);
+        gap: var(--space-4);
+        padding: var(--space-5);
+        border-bottom: 1px solid var(--color-divider);
+        content-visibility: auto;
+        contain-intrinsic-size: 220px;
+      }
+
+      .article-card:last-child {
+        border-bottom: 0;
+      }
+
+      .date-block {
+        color: var(--color-text-muted);
+        font-size: var(--text-sm);
+        font-weight: 700;
+        font-variant-numeric: tabular-nums;
+      }
+
+      .article-title {
+        color: var(--color-text);
+        font-size: var(--text-lg);
+        line-height: 1.2;
+        margin-bottom: var(--space-2);
+      }
+
+      .article-title a {
+        color: inherit;
+        text-decoration: none;
+      }
+
+      .article-title a:hover {
+        color: var(--color-primary);
+      }
+
+      .article-summary {
+        color: var(--color-text-muted);
+        font-size: var(--text-sm);
+        margin-bottom: var(--space-3);
+      }
+
+      .meta-line {
+        display: flex;
+        flex-wrap: wrap;
+        gap: var(--space-2);
+        align-items: center;
+        color: var(--color-text-muted);
+        font-size: var(--text-xs);
+        font-weight: 600;
+      }
+
+      .theme-pill {
+        color: var(--color-blue);
+        background: color-mix(in oklab, var(--color-blue) 13%, transparent);
+        border-radius: 999px;
+        padding: var(--space-1) var(--space-2);
+      }
+
+      .article-actions {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-end;
+        gap: var(--space-3);
+      }
+
+      .read-link {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 44px;
+        padding: var(--space-2) var(--space-4);
+        border-radius: var(--radius-md);
+        background: var(--color-primary);
+        color: white;
+        font-size: var(--text-sm);
+        font-weight: 700;
+        text-decoration: none;
+        white-space: nowrap;
+      }
+
+      .read-link:hover {
+        background: var(--color-primary-hover);
+        transform: translateY(-1px);
+      }
+
+      .author {
+        color: var(--color-text-muted);
+        font-size: var(--text-xs);
+        text-align: right;
+      }
+
+      .empty-state {
+        display: none;
+        padding: var(--space-10) var(--space-5);
+        text-align: center;
+      }
+
+      .empty-state h2 {
+        font-size: var(--text-lg);
+        margin-bottom: var(--space-2);
+      }
+
+      .empty-state p {
+        color: var(--color-text-muted);
+        max-width: 42ch;
+        margin-inline: auto;
+      }
+
+      .site-footer {
+        color: var(--color-text-muted);
+        font-size: var(--text-xs);
+        margin-top: var(--space-5);
+        text-align: center;
+      }
+
+      @media (max-width: 860px) {
+        .hero,
+        .search-grid,
+        .article-card {
+          grid-template-columns: 1fr;
+        }
+
+        .article-actions {
+          align-items: flex-start;
+        }
+
+        .author {
+          text-align: left;
+        }
+
+        .results-meta {
+          align-items: flex-start;
+          flex-direction: column;
+        }
+      }
+
+      @media (max-width: 560px) {
+        .shell {
+          width: min(100% - var(--space-4), 1180px);
+          padding-block: var(--space-4);
+        }
+
+        .site-header {
+          align-items: flex-start;
+        }
+
+        .brand-subtitle {
+          display: none;
+        }
+
+        .hero-panel,
+        .stats-panel,
+        .controls,
+        .article-card {
+          padding: var(--space-4);
+        }
+
+        .date-block {
+          font-size: var(--text-xs);
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        *,
+        *::before,
+        *::after {
+          animation-duration: 0.01ms !important;
+          animation-iteration-count: 1 !important;
+          scroll-behavior: auto !important;
+          transition-duration: 0.01ms !important;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <a class="skip-link" href="#article-results">Skip to articles</a>
+    <div class="shell">
+      <header class="site-header" aria-label="GDG Brunswick article library header">
+        <div class="brand">
+          <svg class="brand-mark" viewBox="0 0 48 48" aria-label="GDG Brunswick coastal data mark" role="img">
+            <path d="M9 30c6-9 11-14 15-14s9 5 15 14" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" />
+            <path d="M9 36c4-3 8-4.5 12-4.5S29 33 33 36s7 4 10 2" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" />
+            <circle cx="24" cy="15" r="5" fill="none" stroke="currentColor" stroke-width="3" />
+          </svg>
+          <div>
+            <div class="brand-title">GDG Brunswick</div>
+            <div class="brand-subtitle">AI, climate resilience, and community technology</div>
+          </div>
+        </div>
+        <button class="theme-toggle" type="button" data-theme-toggle aria-label="Switch color theme">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+          </svg>
+        </button>
+      </header>
+
+      <main>
+        <section class="hero" aria-labelledby="library-title">
+          <div class="hero-panel">
+            <p class="eyebrow">Public article library</p>
+            <h1 id="library-title">Search the GDG Brunswick knowledge base.</h1>
+            <p class="hero-copy">
+              Browse articles on applied AI, coastal sustainability, renewable energy, civic data, and inclusive technology practice. Use the search and filters to find resources by topic, author, year, or keyword.
+            </p>
+          </div>
+          <aside class="stats-panel" aria-label="Article library statistics">
+            <div class="stat-row">
+              <span class="stat-value" data-stat-total>29</span>
+              <span class="stat-label">articles indexed</span>
+            </div>
+            <div class="stat-row">
+              <span class="stat-value">2025-26</span>
+              <span class="stat-label">publication window</span>
+            </div>
+            <div class="stat-row">
+              <span class="stat-value" data-stat-themes>0</span>
+              <span class="stat-label">topic areas</span>
+            </div>
+          </aside>
+        </section>
+
+        <section class="controls" aria-label="Search and filter controls">
+          <div class="search-grid">
+            <label for="searchInput">
+              Search
+              <input
+                id="searchInput"
+                type="search"
+                placeholder="Try groundwater, Gemini, energy, Naomi, ethics..."
+                autocomplete="off"
+                data-testid="input-search"
+              />
+            </label>
+            <label for="themeFilter">
+              Topic
+              <select id="themeFilter" data-testid="select-theme">
+                <option value="">All topics</option>
+              </select>
+            </label>
+            <label for="yearFilter">
+              Year
+              <select id="yearFilter" data-testid="select-year">
+                <option value="">All years</option>
+              </select>
+            </label>
+            <button class="clear-button" type="button" id="clearFilters" data-testid="button-clear">Reset</button>
+          </div>
+          <div class="active-filters" id="activeFilters" aria-live="polite"></div>
+        </section>
+
+        <section class="results-panel" id="article-results" aria-labelledby="results-title">
+          <div class="results-meta">
+            <h2 id="results-title" class="results-count"><span id="resultCount">29</span> matching articles</h2>
+            <p class="hint">Results update as you type. Links open LinkedIn articles in a new tab.</p>
+          </div>
+          <div class="article-list" id="articleList" data-testid="list-articles"></div>
+          <div class="empty-state" id="emptyState">
+            <h2>No matching articles yet</h2>
+            <p>Try a broader term such as AI, coastal, energy, education, water, mapping, or sustainability.</p>
+          </div>
+        </section>
+      </main>
+
+      <footer class="site-footer">
+        Built as a lightweight embeddable index for the GDG Brunswick community site.
+      </footer>
+    </div>
+
+    <script>
+      const articles = [
+        {
+          date: '2026-02-18',
+          displayDate: 'Feb 18, 2026',
+          title: 'The Silicon Shield: Leveraging AI for Coastal Soil Stewardship',
+          url: 'https://www.linkedin.com/pulse/silicon-shield-leveraging-ai-coastal-soil-stewardship-gdg-brunswick-eilye/',
+          authors: 'Amol Sagar; Naomi Latini Wolfe',
+          theme: 'AI for coastal sustainability',
+          tags: 'AI, coastal communities, soil stewardship, sustainability, green AI, data centers, renewable energy, community engagement',
+          summary: 'Explores AI’s role in coastal soil stewardship while connecting environmental monitoring, resource allocation, and community engagement to the energy demands of AI infrastructure.'
+        },
+        {
+          date: '2026-02-13',
+          displayDate: 'Feb 13, 2026',
+          title: 'AI as a Digital Seawall: How Smart Technology Is Strengthening Coastal Communities in 2026',
+          url: 'https://www.linkedin.com/pulse/ai-digital-seawall-how-smart-technology-strengthening-coastal-ivmif/',
+          authors: 'Amol Sagar; Naomi Latini Wolfe',
+          theme: 'Coastal resilience',
+          tags: 'AI, digital seawall, coastal resilience, Brunswick, Golden Isles, smart technology, climate adaptation',
+          summary: 'Explores how AI can help protect coastal regions, with emphasis on the Golden Isles and Brunswick, Georgia.'
+        },
+        {
+          date: '2025-12-30',
+          displayDate: 'Dec 30, 2025',
+          title: 'Bring Your Own Clean Energy: What Georgia’s CIR Deal Means for Coastal Communities',
+          url: 'https://www.linkedin.com/pulse/bring-your-own-clean-energy-what-georgias-cir-deal-means-go3le/',
+          authors: 'GDG Brunswick Team',
+          theme: 'Clean energy policy',
+          tags: 'clean energy, Customer-Identified Resource, CIR, data centers, solar, storage, Georgia, environmental justice, climate resilience',
+          summary: 'Explains Georgia’s Customer-Identified Resource program and how large customers can fund clean energy resources while reducing grid and household risk.'
+        },
+        {
+          date: '2025-12-18',
+          displayDate: 'Dec 18, 2025',
+          title: 'How AI Is Helping Coastal Communities Predict the Weather Smarter',
+          url: 'https://www.linkedin.com/pulse/how-ai-helping-coastal-communities-predict-weather-smarter-2swke/',
+          authors: 'Amol Sagar; Naomi Latini Wolfe',
+          theme: 'Weather and hazard forecasting',
+          tags: 'AI, GraphCast, weather forecasting, coastal communities, maritime safety, erosion, equitable access, public trust',
+          summary: 'Discusses AI weather models such as GraphCast for faster warnings, maritime safety, and long-term monitoring of shoreline and environmental change.'
+        },
+        {
+          date: '2025-10-28',
+          displayDate: 'Oct 28, 2025',
+          title: 'Coastal Intelligence: How AI Is Transforming Waterfront Transport for Safety and Equity',
+          url: 'https://www.linkedin.com/pulse/coastal-intelligence-how-ai-transforming-waterfront-transport-gjmle/',
+          authors: 'Amol Sagar; Naomi Latini Wolfe',
+          theme: 'Transportation equity and safety',
+          tags: 'AI, waterfront transport, traffic flow, safety, climate resilience, equity, governance, predictive analytics',
+          summary: 'Explores AI in maritime and roadway systems to improve congestion, safety, and resilience, with an emphasis on transparent governance and equity.'
+        },
+        {
+          date: '2025-09-29',
+          displayDate: 'Sep 29, 2025',
+          title: 'AI for the Hidden Forests of the Sea',
+          url: 'https://www.linkedin.com/pulse/ai-hidden-forests-sea-gdg-brunswick-kvtge/',
+          authors: 'Amol Sagar; Naomi Latini Wolfe',
+          theme: 'Blue carbon and kelp conservation',
+          tags: 'AI, kelp forests, underwater rainforests, biodiversity, blue carbon, robotics, genomics, aquaculture, climate change',
+          summary: 'Covers AI-enabled kelp protection and restoration, including genomics, underwater robots, blue carbon quantification, and sustainable aquaculture.'
+        },
+        {
+          date: '2025-09-10',
+          displayDate: 'Sep 10, 2025',
+          title: 'Smart Devices, Local Action: Brunswick’s Guide to E-Waste & Community Declutter',
+          url: 'https://www.linkedin.com/pulse/smart-devices-local-action-brunswicks-guide-e-waste-community-ebeff/',
+          authors: 'Naomi Latini Wolfe',
+          theme: 'E-waste and digital responsibility',
+          tags: 'e-waste, smart devices, recycling, data privacy, Brunswick, Keep Golden Isles Beautiful, Sensible Recycling, community action',
+          summary: 'Highlights environmental and data-security risks of e-waste and offers local recycling and decluttering options for Brunswick residents.'
+        },
+        {
+          date: '2025-09-09',
+          displayDate: 'Sep 9, 2025',
+          title: 'Winds of Change: Rethinking Wind Energy in Georgia and Beyond',
+          url: 'https://www.linkedin.com/pulse/winds-change-rethinking-wind-energy-georgia-beyond-gdg-brunswick-rnmze/',
+          authors: 'Amol Sagar; Naomi Latini Wolfe',
+          theme: 'Renewable energy',
+          tags: 'wind energy, Georgia, offshore wind, renewable energy, community education, policy, Virginia, North Carolina',
+          summary: 'Reviews Georgia’s wind energy landscape, emphasizing offshore potential, community education, and lessons from neighboring states.'
+        },
+        {
+          date: '2025-08-20',
+          displayDate: 'Aug 20, 2025',
+          title: 'Smart Safeguards: How AI Is Protecting Coastal Groundwater—and Communities',
+          url: 'https://www.linkedin.com/pulse/smart-safeguards-how-ai-protecting-coastal-groundwaterand-m64we/',
+          authors: 'Amol Sagar; Naomi Latini Wolfe',
+          theme: 'Water protection',
+          tags: 'AI, groundwater, saltwater intrusion, contamination, IoT sensors, predictive risk mapping, privacy, security, coastal Georgia',
+          summary: 'Explains how AI supports groundwater protection through sensors, predictive mapping, saltwater intrusion modeling, and earlier contamination detection.'
+        },
+        {
+          date: '2025-08-18',
+          displayDate: 'Aug 18, 2025',
+          title: 'Gemini AI Revisited: Why It’s Still a Key Partner in a More Crowded Sky',
+          url: 'https://www.linkedin.com/pulse/gemini-ai-revisited-why-its-still-key-partner-more-crowded-dahvf/',
+          authors: 'GDG Brunswick Team',
+          theme: 'AI tools and responsible adoption',
+          tags: 'Gemini, Google Workspace, Google Cloud, developer APIs, responsible AI, human-AI co-creation, GDG Brunswick',
+          summary: 'Argues that Gemini remains strategically useful because of Google ecosystem integration, developer access, and responsible AI practices.'
+        },
+        {
+          date: '2025-07-31',
+          displayDate: 'Jul 31, 2025',
+          title: 'Saltwater on the Rise: Intrusion Risks to Coastal Groundwater in the Golden Isles',
+          url: 'https://www.linkedin.com/pulse/saltwater-rise-intrusion-risks-coastal-groundwater-golden-szobf/',
+          authors: 'Amol Sagar; Naomi Latini Wolfe',
+          theme: 'Water protection',
+          tags: 'saltwater intrusion, groundwater, Golden Isles, sensors, predictive modeling, fertilizer runoff, equitable access, transparent stewardship',
+          summary: 'Describes monitoring and AI-supported detection cycles for protecting coastal groundwater from saltwater intrusion and contamination.'
+        },
+        {
+          date: '2025-07-17',
+          displayDate: 'Jul 17, 2025',
+          title: 'Harnessing AI for Sustainable Rooftop Solar Solutions in Coastal Georgia',
+          url: 'https://www.linkedin.com/pulse/harnessing-ai-sustainable-rooftop-solar-solutions-coastal-jvyhe/',
+          authors: 'Amol Sagar; Naomi Latini Wolfe',
+          theme: 'Solar and resilience',
+          tags: 'AI, rooftop solar, coastal Georgia, Google Project Sunroof, Georgia BRIGHT, Aurora Solar, Aether, predictive maintenance',
+          summary: 'Explains how AI improves rooftop assessment, solar design, forecasting, and maintenance for resilient solar deployment in coastal Georgia.'
+        },
+        {
+          date: '2025-07-03',
+          displayDate: 'Jul 3, 2025',
+          title: 'AI-Driven Dashboard: Forecasting Potential Visitors',
+          url: 'https://www.linkedin.com/pulse/ai-driven-dashboard-forecasting-visitor-potential-gdg-brunswick-fz2se/',
+          authors: 'Amol Sagar; Naomi Latini Wolfe',
+          theme: 'Tourism analytics',
+          tags: 'AI dashboard, tourism, Golden Isles, forecasting, visitor demand, privacy, bias, real-time data, marketing, dynamic pricing',
+          summary: 'Presents a prototype dashboard for forecasting Golden Isles visitor demand using weather, bookings, demographics, sentiment, and economic indicators.'
+        },
+        {
+          date: '2025-06-23',
+          displayDate: 'Jun 23, 2025',
+          title: 'AI-Driven Plankton Conservation in Coastal Ecosystems',
+          url: 'https://www.linkedin.com/pulse/ai-driven-plankton-conservation-coastal-ecosystems-gdg-brunswick-e0e0e/',
+          authors: 'Amol Sagar; Naomi Latini Wolfe',
+          theme: 'Marine conservation',
+          tags: 'AI, plankton, harmful algal blooms, marine protected areas, Copernicus, automated imaging, Golden Isles, conservation',
+          summary: 'Explains AI applications for plankton monitoring, harmful algal bloom prediction, ecosystem analysis, and marine protected area design.'
+        },
+        {
+          date: '2025-05-21',
+          displayDate: 'May 21, 2025',
+          title: 'AI-Powered Sustainable Fisheries Management in Coastal Georgia | GDG Brunswick',
+          url: 'https://www.linkedin.com/pulse/ai-powered-sustainable-fisheries-management-coastal-georgia-ccuoe/',
+          authors: 'Amol Sagar; Naomi Latini Wolfe',
+          theme: 'Fisheries and aquaculture',
+          tags: 'AI, fisheries, Coastal Georgia, bycatch, predictive analytics, marine protected areas, aquaculture, PeskAAS, community engagement',
+          summary: 'Outlines AI applications for sustainable fisheries, including monitoring, stock prediction, bycatch reduction, MPA management, and aquaculture optimization.'
+        },
+        {
+          date: '2025-05-14',
+          displayDate: 'May 14, 2025',
+          title: 'AI-Powered Mangrove Conservation: Lessons from Pichavaram to Brunswick',
+          url: 'https://www.linkedin.com/pulse/ai-powered-mangrove-conservation-lessons-from-pichavaram-are9e/',
+          authors: 'Amol Sagar; Naomi Latini Wolfe',
+          theme: 'Mangrove conservation',
+          tags: 'AI, mangroves, Pichavaram, Brunswick, satellite imagery, machine learning, restoration, community involvement',
+          summary: 'Connects lessons from India’s Pichavaram Mangrove Forest to AI-supported monitoring and restoration opportunities in Brunswick, Georgia.'
+        },
+        {
+          date: '2025-04-30',
+          displayDate: 'Apr 30, 2025',
+          title: 'Cultivating Innovation: How AI is Revolutionizing Seaweed Aquaculture',
+          url: 'https://www.linkedin.com/pulse/cultivating-innovation-how-ai-revolutionizing-seaweed-latini-wolfe-cvrhe/',
+          authors: 'Amol Sagar; Naomi Latini Wolfe',
+          theme: 'Fisheries and aquaculture',
+          tags: 'AI, seaweed aquaculture, coastal Georgia, image recognition, predictive modeling, real-time data, sustainability, collaboration',
+          summary: 'Discusses AI for sustainable seaweed farming through data analysis, image recognition, and growth-condition optimization.'
+        },
+        {
+          date: '2025-04-24',
+          displayDate: 'Apr 24, 2025',
+          title: 'AI Boosts Sustainable Seagrass Cultivation',
+          url: 'https://www.linkedin.com/pulse/ai-boosts-sustainable-seagrass-cultivation-gdg-brunswick-6pnse/',
+          authors: 'GDG Brunswick Team',
+          theme: 'Marine conservation',
+          tags: 'AI, seagrass, blue carbon, coastal restoration, cultivation, monitoring, sustainability, marine ecosystems',
+          summary: 'Highlights AI-supported seagrass cultivation and monitoring as part of coastal restoration, blue carbon protection, and sustainable marine ecosystem management.'
+        },
+        {
+          date: '2025-04-23',
+          displayDate: 'Apr 23, 2025',
+          title: 'AI’s Energy Paradox: Powering Progress, Preserving Our Coast',
+          url: 'https://www.linkedin.com/pulse/ais-energy-paradox-powering-progress-preserving-our-coast-kf1pe/',
+          authors: 'Naomi Latini Wolfe; Ramanathan Sivakumar',
+          theme: 'AI energy and infrastructure',
+          tags: 'AI, energy paradox, data centers, IEA, grid optimization, cooling, renewables, battery storage, water monitoring, coastal ecosystems',
+          summary: 'Explores AI’s growing electricity demand and solutions such as better data center cooling, flexible interconnections, renewables, storage, and local conservation projects.'
+        },
+        {
+          date: '2025-04-19',
+          displayDate: 'Apr 19, 2025',
+          title: 'AI-Powered Solutions: Saving Coral Reefs for a Sustainable Future',
+          url: 'https://www.linkedin.com/pulse/ai-powered-solutions-saving-coral-reefs-sustainable-future-stpje/',
+          authors: 'Amol Sagar; Naomi Latini Wolfe',
+          theme: 'Marine conservation',
+          tags: 'AI, coral reefs, visual analysis, acoustic analysis, bleaching, disease, Project CORaiL, SurfPerch, Allen Coral Atlas',
+          summary: 'Explains how AI supports coral reef mapping, disease and bleaching detection, species identification, restoration monitoring, and predictive modeling.'
+        },
+        {
+          date: '2025-04-17',
+          displayDate: 'Apr 17, 2025',
+          title: 'Mapping for Impact: How GDG Brunswick Supports The National Map',
+          url: 'https://www.linkedin.com/pulse/mapping-impact-how-gdg-brunswick-supports-national-map-p2jge/',
+          authors: 'Ramanathan Sivakumar',
+          theme: 'Civic tech and data quality',
+          tags: 'USGS, The National Map, civic tech, mapping, data verification, emergency response, land management, Georgia State Patrol, QA',
+          summary: 'Explains GDG Brunswick’s volunteer support for USGS structure data and emphasizes authoritative sources, verification, validation, and quality assurance.'
+        },
+        {
+          date: '2025-04-16',
+          displayDate: 'Apr 16, 2025',
+          title: 'GeoAI: Revolutionizing Coastal Sustainability with Tech Solutions',
+          url: 'https://www.linkedin.com/pulse/geoai-revolutionizing-coastal-sustainability-tech-solutions-ovrde/',
+          authors: 'Amol Sagar; Naomi Latini Wolfe',
+          theme: 'GeoAI and coastal planning',
+          tags: 'GeoAI, coastal sustainability, erosion, flooding, climate change, satellite imagery, machine learning, conservation, decision-making',
+          summary: 'Introduces GeoAI as a way to automate coastal data analysis, monitor dynamics, predict climate impacts, and support conservation decisions.'
+        },
+        {
+          date: '2025-04-09',
+          displayDate: 'Apr 9, 2025',
+          title: 'How AI Learns: A Deep Dive into the Lifecycle—and Why It Matters to Us',
+          url: 'https://www.linkedin.com/pulse/how-ai-learns-deep-dive-lifecycleand-why-matters-us-latini-wolfe-zm0hf/',
+          authors: 'Ramanathan Sivakumar',
+          theme: 'AI literacy and verification',
+          tags: 'LLMs, Gemini, ChatGPT, offline training, retraining, user feedback, bias, verification, critical thinking, coastal sustainability',
+          summary: 'Explains how LLMs train and update, why chat corrections are session-limited, and why users must verify AI outputs in high-stakes contexts.'
+        },
+        {
+          date: '2025-04-08',
+          displayDate: 'Apr 8, 2025',
+          title: 'A Morning with Copilot: Unmasking AI’s Limits and Mastering Our Role as Guides',
+          url: 'https://www.linkedin.com/pulse/morning-copilot-unmasking-ais-limits-mastering-our-role-ucsqe/',
+          authors: 'Ramanathan Sivakumar',
+          theme: 'AI literacy and human expertise',
+          tags: 'Microsoft Copilot, hallucination, prompt engineering, knowledge engineering, human expertise, AI collaboration, sustainability projects',
+          summary: 'Uses a Copilot hallucination anecdote to emphasize human expertise, prompt engineering, and knowledge engineering in responsible AI collaboration.'
+        },
+        {
+          date: '2025-04-07',
+          displayDate: 'Apr 7, 2025',
+          title: 'Building Tomorrow’s Digital Citizens: Research, Ethics, and AI in Schools',
+          url: 'https://www.linkedin.com/pulse/building-tomorrows-digital-citizens-research-ethics-ai-schools-1rzoe/',
+          authors: 'Ramanathan Sivakumar',
+          theme: 'AI education and ethics',
+          tags: 'AI ethics, schools, research methods, digital citizenship, copyright, bias, middle school, high school, curriculum',
+          summary: 'Advocates for an eight-week research methodology and AI ethics curriculum for middle and high school students.'
+        },
+        {
+          date: '2025-04-03',
+          displayDate: 'Apr 3, 2025',
+          title: 'India’s Village Tech: Empowering Women, Inspiring Us',
+          url: 'https://www.linkedin.com/pulse/indias-village-tech-empowering-women-inspiring-us-gdg-brunswick-bwcle/',
+          authors: 'Ramanathan Sivakumar',
+          theme: 'Digital equity and community technology',
+          tags: 'Information Village Research Project, MSSRF, women, digital literacy, market information, health resources, social justice, coastal Georgia',
+          summary: 'Profiles India’s Village Knowledge Centres and draws lessons for Brunswick around digital literacy, localized tools, and women-led initiatives.'
+        },
+        {
+          date: '2025-04-02',
+          displayDate: 'Apr 2, 2025',
+          title: 'Pichavaram Mangroves: Inspiring Coastal Sustainability in Brunswick, GA',
+          url: 'https://www.linkedin.com/pulse/pichavaram-mangroves-inspiring-coastal-sustainability-brunswick-c6caf/',
+          authors: 'Ramanathan Sivakumar',
+          theme: 'Mangrove conservation',
+          tags: 'Pichavaram, mangroves, Brunswick, coastal sustainability, storm surge, erosion, biodiversity, warming winters, collaboration',
+          summary: 'Highlights how Pichavaram’s mangroves can inspire coastal sustainability work in Brunswick as warming winters allow mangroves to expand into Georgia.'
+        },
+        {
+          date: '2025-03-31',
+          displayDate: 'Mar 31, 2025',
+          title: 'Pichavaram Mangroves: Inspiring Coastal Sustainability in Brunswick, GA',
+          url: 'https://www.linkedin.com/pulse/copy-pichavaram-mangroves-inspiring-coastal-sustainability-vmbif/',
+          authors: 'Ramanathan Sivakumar',
+          theme: 'Mangrove conservation',
+          tags: 'Pichavaram, mangroves, Brunswick, coastal sustainability, storm surge, erosion, biodiversity, warming winters, collaboration',
+          summary: 'A duplicate or alternate LinkedIn copy focused on natural coastal defense, biodiversity, and Brunswick’s sustainability opportunity.'
+        },
+        {
+          date: '2025-03-31',
+          displayDate: 'Mar 31, 2025',
+          title: 'From the Depths of the Ocean to the Sands of the Desert: AI in Action',
+          url: 'https://www.linkedin.com/pulse/from-depths-ocean-sands-desert-ai-action-gdg-brunswick-kxixe/',
+          authors: 'Ramanathan Sivakumar',
+          theme: 'AI exploration and archaeology',
+          tags: 'AI, archaeology, deep sea, desert, Tamil Nadu, satellite imagery, Rub al Khali, GDG community, lost civilizations',
+          summary: 'Discusses AI uses in archaeology, including deep-sea excavation in Tamil Nadu and satellite-enabled discovery in the Rub’ al Khali desert.'
+        }
+      ];
+
+      const elements = {
+        list: document.getElementById('articleList'),
+        count: document.getElementById('resultCount'),
+        search: document.getElementById('searchInput'),
+        theme: document.getElementById('themeFilter'),
+        year: document.getElementById('yearFilter'),
+        clear: document.getElementById('clearFilters'),
+        empty: document.getElementById('emptyState'),
+        chips: document.getElementById('activeFilters'),
+        total: document.querySelector('[data-stat-total]'),
+        themeStat: document.querySelector('[data-stat-themes]')
+      };
+
+      function normalize(value) {
+        return String(value || '').toLowerCase().normalize('NFKD').replace(/[\u0300-\u036f]/g, '');
+      }
+
+      function articleBlob(article) {
+        return normalize([article.title, article.authors, article.theme, article.tags, article.summary, article.displayDate, article.date].join(' '));
+      }
+
+      function escapeHtml(value) {
+        return String(value)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#039;');
+      }
+
+      function renderArticle(article, index) {
+        return `
+          <article class="article-card" data-testid="card-article-${index}">
+            <div class="date-block">${escapeHtml(article.displayDate)}</div>
+            <div>
+              <h3 class="article-title">
+                <a href="${article.url}" target="_blank" rel="noopener noreferrer">${escapeHtml(article.title)}</a>
+              </h3>
+              <p class="article-summary">${escapeHtml(article.summary)}</p>
+              <div class="meta-line">
+                <span class="theme-pill">${escapeHtml(article.theme)}</span>
+                <span>${escapeHtml(article.tags)}</span>
+              </div>
+            </div>
+            <div class="article-actions">
+              <a class="read-link" href="${article.url}" target="_blank" rel="noopener noreferrer" data-testid="link-read-${index}">Read article</a>
+              <div class="author">${escapeHtml(article.authors)}</div>
+            </div>
+          </article>
+        `;
+      }
+
+      function populateFilters() {
+        const themes = [...new Set(articles.map((article) => article.theme))].sort((a, b) => a.localeCompare(b));
+        const years = [...new Set(articles.map((article) => article.date.slice(0, 4)))].sort((a, b) => b.localeCompare(a));
+
+        elements.themeStat.textContent = String(themes.length);
+        elements.total.textContent = String(articles.length);
+
+        for (const theme of themes) {
+          const option = document.createElement('option');
+          option.value = theme;
+          option.textContent = theme;
+          elements.theme.appendChild(option);
+        }
+
+        for (const year of years) {
+          const option = document.createElement('option');
+          option.value = year;
+          option.textContent = year;
+          elements.year.appendChild(option);
+        }
+      }
+
+      function renderChips(query, theme, year) {
+        const chips = [];
+        if (query) chips.push(`Search: ${query}`);
+        if (theme) chips.push(`Topic: ${theme}`);
+        if (year) chips.push(`Year: ${year}`);
+        elements.chips.innerHTML = chips.map((chip) => `<span class="chip">${escapeHtml(chip)}</span>`).join('');
+      }
+
+      function updateResults() {
+        const query = normalize(elements.search.value.trim());
+        const selectedTheme = elements.theme.value;
+        const selectedYear = elements.year.value;
+
+        const results = articles.filter((article) => {
+          const matchesQuery = !query || articleBlob(article).includes(query);
+          const matchesTheme = !selectedTheme || article.theme === selectedTheme;
+          const matchesYear = !selectedYear || article.date.startsWith(selectedYear);
+          return matchesQuery && matchesTheme && matchesYear;
+        });
+
+        elements.count.textContent = String(results.length);
+        elements.list.innerHTML = results.map(renderArticle).join('');
+        elements.empty.style.display = results.length ? 'none' : 'block';
+        renderChips(elements.search.value.trim(), selectedTheme, selectedYear);
+      }
+
+      function initializeTheme() {
+        const root = document.documentElement;
+        const toggle = document.querySelector('[data-theme-toggle]');
+        let theme = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+
+        function setTheme(nextTheme) {
+          theme = nextTheme;
+          root.setAttribute('data-theme', theme);
+          toggle.setAttribute('aria-label', `Switch to ${theme === 'dark' ? 'light' : 'dark'} mode`);
+          toggle.innerHTML =
+            theme === 'dark'
+              ? '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>'
+              : '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>';
+        }
+
+        setTheme(theme);
+        toggle.addEventListener('click', () => setTheme(theme === 'dark' ? 'light' : 'dark'));
+      }
+
+      elements.search.addEventListener('input', updateResults);
+      elements.theme.addEventListener('change', updateResults);
+      elements.year.addEventListener('change', updateResults);
+      elements.clear.addEventListener('click', () => {
+        elements.search.value = '';
+        elements.theme.value = '';
+        elements.year.value = '';
+        elements.search.focus();
+        updateResults();
+      });
+
+      populateFilters();
+      initializeTheme();
+      updateResults();
+    </script>
+  </body>
+</html>
