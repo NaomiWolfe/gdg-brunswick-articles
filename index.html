@@ -265,7 +265,7 @@
 
       .stat-row {
         display: grid;
-        grid-template-columns: 4rem 1fr;
+        grid-template-columns: minmax(7rem, auto) 1fr;
         gap: var(--space-3);
         align-items: baseline;
         padding: var(--space-3) 0;
@@ -281,6 +281,7 @@
         font-size: var(--text-lg);
         font-weight: 700;
         font-variant-numeric: tabular-nums;
+        white-space: nowrap;
       }
 
       .stat-label {
@@ -612,7 +613,7 @@
               <span class="stat-label">articles indexed</span>
             </div>
             <div class="stat-row">
-              <span class="stat-value">2025-26</span>
+              <span class="stat-value">2025/2026</span>
               <span class="stat-label">publication window</span>
             </div>
             <div class="stat-row">
